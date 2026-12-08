@@ -28,7 +28,7 @@ table thead .button, table thead .data {
 table tbody .button, table tbody .data {
   color: #333;
   padding: 5px;
-  font-size: 14px;
+  font-size: 13px;
   user-select: none;
   font-family: monospace;
   box-sizing: border-box;
@@ -84,8 +84,14 @@ table tbody .input label {
   display: inline-block;
 }
 
-table tbody .input input[type='radio'] {
+table tbody .input input[type='radio'],
+table tbody .input input[type='checkbox'] {
+  margin: 5px;
+  margin-top: 8px;
+  width: 16px;
+  height: 16px;
   cursor: pointer;
+  vertical-align: top;
 }
 
 table tbody .sensitivity-factor {
@@ -102,12 +108,12 @@ table tbody .sensitivity-factor div {
   justify-content: center;
 }
 
-table tbody .sensitivity-factor div label {
+table tbody .sensitivity-factor div label, table tbody .precision-factor div label {
   margin: 0;
   color: #333;
   height: 16px;
   padding: 0 5px;
-  font-size: 12px;
+  font-size: 13px;
   overflow: hidden;
   font-weight: 600;
   user-select: none;
@@ -142,8 +148,243 @@ table tbody .sensitivity-factor div output {
 }
 
 table tbody .input input[type='number'] {
+  border: 0;
+  color: #333;
+  outline: 0;
   width: 100%;
   height: 100%;
+  padding: 0 5px;
+  font-size: 13px;
+  background: #fff;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: top;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+table tbody .input input[type='number']::-webkit-inner-spin-button,
+table tbody .input input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+table tbody .input select {
+  border: 0;
+  color: #333;
+  outline: 0;
+  width: 150px;
+  height: 100%;
+  padding: 0 5px;
+  font-size: 13px;
+  background: #fff;
+  font-weight: 600;
+  text-align: right;
+  vertical-align: top;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  text-align-last: right;
+}
+
+.action {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  user-select: none;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: 300ms ease all;
+}
+
+.action:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.settings .input label {
+  width: auto;
+  height: auto;
+  display: inline;
+  padding: 10px 0px;
+}
+
+#import-file {
+  display: none;
+}
+
+.settings {
+  display: none;
+  overflow-y: auto;
+  position: relative;
+  height: calc(100vh - 10px);
+  border-left: solid 1px rgba(0, 0, 0, 0.1);
+  border-right: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+html[view='settings'] .content {
+  display: none;
+}
+
+html[view='settings'] .settings {
+  display: block;
+}
+
+html[view='settings'] body {
+  padding: 0;
+}
+
+html[view='settings'] .toolbar {
+  display: none;
+}
+
+#backbutton,
+#reloadbutton {
+  width: 42px;
+  z-index: 11;
+  height: 42px;
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  transition: 300ms ease all;
+}
+
+#backbutton {
+  top: 5px;
+  left: 5px;
+}
+
+#reloadbutton {
+  top: 5px;
+  right: 5px;
+}
+
+#backbutton:hover,
+#reloadbutton:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+#backbutton svg,
+#reloadbutton svg {
+  fill: #555;
+  pointer-events: none;
+}
+
+#pause svg {
+  display: none;
+}
+
+html[data-running='true'] #pause svg.pause {
+  display: inline-block;
+}
+
+html[data-running='false'] #pause svg.play {
+  display: inline-block;
+}
+
+#record svg {
+  display: none;
+}
+
+html[data-recording='false'] #record svg.record {
+  display: inline-block;
+}
+
+html[data-recording='true'] #record svg.stop {
+  fill: #d32f2f;
+  display: inline-block;
+}
+
+#copysnapshot svg.check {
+  display: none;
+}
+
+#copysnapshot.copied svg.clipboard {
+  display: none;
+}
+
+#copysnapshot.copied svg.check {
+  fill: #333;
+  display: inline-block;
+  animation: copied 900ms ease;
+}
+
+@keyframes copied {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.settings table {
+  border-spacing: 5px;
+}
+
+.settings table tr td {
+  border: 0;
+  color: #333;
+  padding: 5px 5px 5px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.settings table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.settings table tr td.data {
+  font-family: system-ui, sans-serif;
+  text-align: left;
+}
+
+.settings table tr td.section {
+  color: #333;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: rgb(0 0 0 / 5%);
+}
+
+.settings table tr td.input {
+  font-size: 13px;
+  text-align: right;
+  font-family: system-ui, sans-serif;
+}
+
+.settings table tr td.input .action {
+  width: 150px;
+  display: inline-block;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.settings table tr td.input #export,
+.settings table tr td.input #import,
+.settings table tr td.input #reset,
+.settings table tr td.input #wizard {
+  width: 110px;
+  padding: 0;
+}
+
+.settings table tr td.input input[type='number'] {
+  width: 150px;
+  border: solid 1px rgb(33, 150, 243);
 }
 
 .content {
@@ -152,14 +393,17 @@ table tbody .input input[type='number'] {
   padding: 0;
 }
 
-.content table {
+.content table, .settings table {
   width: 100%;
   margin: auto;
   table-layout: fixed;
+}
+
+.content table {
   border-spacing: 5px;
 }
 
-.content table tr td {
+.content table tr td, .settings table tr td {
   margin: 0;
   overflow: hidden;
   text-align: center;
@@ -175,8 +419,8 @@ table tbody .input input[type='number'] {
 }
 
 .content canvas {
-  margin: auto;
-  height: 500px;
+  margin: 0;
+  height: clamp(0px, calc(100vh - 230px - var(--meter-extra, 0px)), 800px);
 }
 
 .loader {
@@ -188,7 +432,8 @@ table tbody .input input[type='number'] {
   background-color: rgba(0,0,0,0.5);
 }
 
-.loader p {
+.loader p,
+.paused p {
   left: 0;
   top: 45%;
   margin: 0;
@@ -199,6 +444,24 @@ table tbody .input input[type='number'] {
   text-align: center;
   font-weight: normal;
   font-family: monospace;
+}
+
+.paused {
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: none;
+  position: fixed;
+  width: calc(100% - 42px);
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+html[data-paused='true'] .paused {
+  display: block;
+}
+
+html[view='settings'] .paused {
+  display: none;
 }
 
 .toolbar {
@@ -260,15 +523,13 @@ table tbody .input input[type='number'] {
 
 @media (max-width: 500px) {
   body {
-    padding: 0 5px;
-  }
-  .toolbar {
-    display: none !important;
+    padding: 0 42px 0 5px;
   }
   table tbody .button, table tbody .data {
     padding: 10px 5px;
   }
-  .loader p {
+  .loader p,
+  .paused p {
     font-size: 14px;
   }
 }
@@ -288,4 +549,197 @@ html[context="popup"] .content canvas {
 html[context="webapp"] .toolbar #support,
 html[context="webapp"] .toolbar #donation {
   display: none;
+}
+
+.monitor {
+  border: 0;
+  padding: 0;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  cursor: move;
+  width: 280px;
+  height: 210px;
+  opacity: 0.9;
+  outline: none;
+  display: none;
+  position: fixed;
+  overflow: hidden;
+  touch-action: none;
+  align-items: center;
+  background-color: #1e1e1e;
+  max-width: calc(100vw - 24px);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.monitor canvas {
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  display: block;
+}
+
+.monitor::after {
+  content: "";
+  padding: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  position: absolute;
+  background: linear-gradient(135deg, transparent 5px, rgba(255, 255, 255, 0.3) 5px 7px, transparent 7px 10px, rgba(255, 255, 255, 0.3) 10px 12px, transparent 12px);
+}
+
+.monitor-close {
+  top: 0px;
+  right: 0px;
+  color: #fff;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  position: absolute;
+  user-select: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.15);
+  transition: 300ms ease all;
+}
+
+.monitor-close:hover {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+html[view='settings'] .monitor {
+  display: none !important;
+}
+
+:focus-visible {
+  outline-offset: -2px;
+  outline: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+table tbody .input input:focus-visible,
+table tbody .input select:focus-visible {
+  outline-offset: -2px;
+  outline: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+table thead .data label,
+.settings table tr td.data label {
+  cursor: pointer;
+}
+
+.content tr.statusrow {
+  display: none;
+}
+
+html[data-stats='true'] .content tr.statusrow {
+  display: table-row;
+}
+
+table tbody .stats {
+  color: #333;
+  padding: 5px;
+  height: 36px;
+  font-size: 13px;
+  user-select: none;
+  font-family: monospace;
+  font-weight: 600;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: solid 1px rgba(0,0,0,0.1);
+}
+
+html[data-frozen='true'] .toolbar #freeze {
+  background-color: rgba(0,0,0,0.08);
+}
+
+.toolbar #freeze svg {
+  transition: transform 300ms ease;
+}
+
+html[data-frozen='true'] .toolbar #freeze svg {
+  transform: rotate(45deg);
+}
+
+html[data-alert='true'] #level {
+  color: #d32f2f;
+}
+
+.wizardcard {
+  top: 50%;
+  left: 50%;
+  z-index: 12;
+  width: 480px;
+  display: none;
+  padding: 20px;
+  position: fixed;
+  text-align: left;
+  border-radius: 3px;
+  max-width: calc(100vw - 60px);
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  border: solid 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+html[data-wizard='true'] .wizardcard {
+  display: block;
+}
+
+.wizardcard .wizardtitle {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 0 0 8px 0;
+}
+
+.wizardcard p {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.wizardcard .wizardrow {
+  margin: 0 0 8px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.wizardcard input[type='number'] {
+  width: 110px;
+  height: 36px;
+  padding: 0 10px;
+  font-size: 14px;
+  background: #fff;
+  color: #333;
+  box-sizing: border-box;
+  border: solid 1px rgba(0, 0, 0, 0.25);
+}
+
+.wizardcard .wizardclose {
+  top: 5px;
+  right: 7px;
+  width: 28px;
+  color: #666;
+  height: 28px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 28px;
+  user-select: none;
+  position: absolute;
+  text-align: center;
+  border-radius: 3px;
+  transition: 300ms ease all;
+}
+
+.wizardcard .wizardclose:hover {
+  color: #333;
+  background-color: rgba(0, 0, 0, 0.08);
 }

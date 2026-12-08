@@ -7,7 +7,8 @@ html[theme='dark'] body {
 
 html[theme='dark'] table tbody .data,
 html[theme='dark'] table tbody .button,
-html[theme='dark'] table tbody .input input {
+html[theme='dark'] table tbody .input input,
+html[theme='dark'] table tbody .input select {
   color: #ebebeb;
   background-color: #1e1e1e;
 }
@@ -17,6 +18,16 @@ html[theme='dark'] .loader {
 }
 
 html[theme='dark'] .toolbar table tr td:hover {
+  background-color: rgba(255 255 255 / 10%);
+}
+
+html[theme='dark'] #backbutton svg,
+html[theme='dark'] #reloadbutton svg {
+  fill: #ebebeb;
+}
+
+html[theme='dark'] #backbutton:hover,
+html[theme='dark'] #reloadbutton:hover {
   background-color: rgba(255 255 255 / 10%);
 }
 
@@ -35,4 +46,75 @@ html[theme='dark'] table tbody .button {
 
 html[theme='dark'] .toolbar table tr td svg {
   fill: #ebebeb;
+}
+
+html[theme='dark'] #copysnapshot.copied svg.check {
+  fill: #ffffff;
+}
+
+html[theme='dark'] .settings table tr td {
+  border-bottom-color: rgb(255 255 255 / 10%);
+}
+
+html[theme='dark'] .settings {
+  border-left: solid 1px rgba(255, 255, 255, 0.1);
+  border-right: solid 1px rgba(255, 255, 255, 0.1);
+}
+
+html[theme='dark'] .settings table tr td.section {
+  color: #999;
+  background-color: rgb(255 255 255 / 5%);
+}
+
+html[theme='dark'] .action {
+  border-color: rgb(255 255 255 / 20%);
+  background-color: rgb(255 255 255 / 8%);
+}
+
+html[theme='dark'] .action:hover {
+  background-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] :focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: -2px;
+}
+
+html[theme='dark'] table tbody .input input:focus-visible,
+html[theme='dark'] table tbody .input select:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: -2px;
+}
+
+html[theme='dark'] table tbody .stats {
+  color: #ebebeb;
+  border-color: rgb(255 255 255 / 25%);
+}
+
+html[theme='dark'] .wizardcard {
+  background-color: #1e1e1e;
+  border-color: rgb(255 255 255 / 20%);
+}
+
+html[theme='dark'] .wizardcard p,
+html[theme='dark'] .wizardcard input[type='number'] {
+  color: #ebebeb;
+  background-color: #1e1e1e;
+}
+
+html[theme='dark'] .wizardcard .wizardclose {
+  color: #ebebeb;
+}
+
+html[theme='dark'] .wizardcard .wizardclose:hover {
+  color: #ebebeb;
+  background-color: rgb(255 255 255 / 10%);
+}
+
+html[theme='dark'][data-frozen='true'] .toolbar #freeze {
+  background-color: rgb(255 255 255 / 10%);
+}
+
+html[theme='dark'][data-alert='true'] #level {
+  color: #ff8a80;
 }

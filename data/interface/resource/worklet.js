@@ -1,11 +1,23 @@
 class soundmeter extends AudioWorkletProcessor {
   constructor() {
     super();
-    //
-    this.volume = 0;
+    this.sum = 0;
+    this.count = 0;
+    this.volume = 0.001;
     this.port.target = this;
     this.port.onmessage = function (e) {
       if (e.data.ping) {
+        /*
+          one RMS per ping: samples of the whole interval since the
+          previous ping are accumulated in process(), then reset here
+        */
+        if (this.target.count) {
+          const rms = Math.sqrt(this.target.sum / this.target.count);
+          this.target.volume = rms > 0.001 ? rms : 0.001;
+          this.target.volume = this.target.volume < 1000 ? this.target.volume : 1000;
+          this.target.sum = 0;
+          this.target.count = 0;
+        }
         this.postMessage({
           "volume": this.target.volume * 1000
         });
@@ -14,19 +26,13 @@ class soundmeter extends AudioWorkletProcessor {
   }
   //
   process(inputs, outputs, parameters) {
-    var values = [];
     var channels = inputs.length ? inputs[0] : [];
     //
     if (channels.length) {
       for (var channel of channels) {
-        var num = channel.length;        
-        var sum = channel.reduce((p, c) => p + (c * c), 0);
-        values.push(Math.sqrt(sum / num));
+        for (var i = 0; i < channel.length; i++) this.sum += channel[i] * channel[i];
+        this.count += channel.length;
       }
-      //
-      this.volume = values.length ? values.reduce((p, c) => p + c, 0) / values.length : 0;
-      this.volume = this.volume > 0.001 ? this.volume : 0.001;
-      this.volume = this.volume < 1000 ? this.volume : 1000;
     }
     //
     return true;
